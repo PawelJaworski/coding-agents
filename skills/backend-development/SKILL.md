@@ -17,6 +17,19 @@ description: >
     knowing those params.
 ---
 
+# Incremental model generation
+
+When model documentation has an accepted generation baseline, start with:
+
+```
+node .opencode/skills/backend-development/scripts/codegen --delta --json
+```
+
+Process only the model items listed in that delta. Do not regenerate unchanged
+commands, events, read models, or other scaffolding. Use the normal `--next` workflow
+only for an initial generation without a baseline or when the delta prompt explicitly
+directs you to continue with it.
+
 # Drive the loop
 
 ```

@@ -3,23 +3,35 @@
 Commands are the actions actors ask the system to perform. Each command is an
 `## heading` whose text is its id. One heading per command.
 
-## create-order
-Name: Create Order
-Actor: Customer
-Produces: order-created
+`* product (List)` plus nested `* *` attributes declares `Product` and
+`List<Product> productList`.
 
-## cancel-order
-Name: Cancel Order
-Actor: Customer
-Produces: order-cancelled
+Lists use `* field (list)` and child attributes use repeated bullets (`* * child`).
 
-## mark-order-shipped
-Name: Mark Order Shipped
-Actor: Warehouse
-Produces: order-shipped
+## submit-policy-application
+Name: Submit Policy Application
+Produces: policy-application-submitted
+* policy holder
+* policy coverage
+* coverage period
 
-## reserve-inventory
-Name: Reserve Inventory
-Actor: System
-Observes: order-created
-Produces: inventory-reserved
+Automated commands (marked with `Observes:`) represent a robot/system step
+reacting to an event rather than a human action — they need no matching
+`uis.md` entry at all, since no human triggers them.
+
+## auto-underwrite
+Name: Auto Underwrite
+Observes: policy-application-submitted
+Produces: policy-underwritten
+
+## issue-policy
+policy:Id
+Name: Issue Policy
+Produces: policy-issued
+* policy holder
+* coverage period
+
+## cancel-policy
+Name: Cancel Policy
+Produces: policy-cancelled
+* cancellation reason

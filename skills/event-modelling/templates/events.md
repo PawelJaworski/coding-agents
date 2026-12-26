@@ -2,24 +2,36 @@
 
 Events are facts that have happened. File order = chronological order; time
 flows left to right in the diagram. Use `Subprocess:` to group related events
-into the same horizontal band. One heading per event.
+into the same horizontal band. Every event must declare `{aggregateName}:Id`.
+One heading per event.
 
-## order-created
-id:Order
-Name: Order Created
-Subprocess: Order
+`* product (List)` plus nested `* *` attributes declares `Product` and
+`List<Product> productList`.
 
-## inventory-reserved
-id:Inventory
-Name: Inventory Reserved
-Subprocess: Inventory
+Lists use `* field (list)` and child attributes use repeated bullets (`* * child`).
 
-## order-shipped
-id:Order
-Name: Order Shipped
-Subprocess: Order
+## policy-application-submitted
+policy:Id
+Name: Policy Application Submitted
+Subprocess: Application
+* policy holder
+* policy coverage
+* coverage period
 
-## order-cancelled
-id:Order
-Name: Order Cancelled
-Subprocess: Order
+## policy-underwritten
+policy:Id
+Name: Policy Underwritten
+Subprocess: Application
+
+## policy-issued
+policy:Id
+Name: Policy Issued
+Subprocess: Policy
+* policy holder
+* coverage period
+
+## policy-cancelled
+policy:Id
+Name: Policy Cancelled
+Subprocess: Policy
+* cancellation reason

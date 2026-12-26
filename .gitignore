@@ -28,6 +28,7 @@ replay_pid*
 /target/
 
 ### Opencode ###
+memory.md
 .classpath
 .factorypath
 .project
@@ -35,3 +36,12 @@ replay_pid*
 .opencode
 
 node_modules/
+
+## github Copilot
+session-store.db
+session-store.db-shm
+session-store.db-wal
+
+session-state/
+sidebar-sessions-state/
+config.json
